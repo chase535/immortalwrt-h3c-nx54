@@ -91,12 +91,12 @@ Signed-off-by: Georg Seema <georgseema@gmail.com>
  /* Returns number of Rx buffers replenished */
  int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
  			       struct dp_rxdma_ring *rx_ring,
-@@ -416,18 +462,11 @@ int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
+@@ -462,18 +462,11 @@
  	num_remain = req_entries;
  
  	while (num_remain > 0) {
--		skb = dev_alloc_skb(DP_RX_BUFFER_SIZE +
--				    DP_RX_BUFFER_ALIGN_SIZE);
+-		skb = alloc_skb(DP_RX_BUFFER_SIZE +
+-				DP_RX_BUFFER_ALIGN_SIZE, GFP_ATOMIC);
 +		skb = ath11k_dp_rx_alloc_skb(ab, rx_ring, DP_RX_BUFFER_SIZE +
 +					   DP_RX_BUFFER_ALIGN_SIZE);
  		if (!skb)
@@ -112,6 +112,7 @@ Signed-off-by: Georg Seema <georgseema@gmail.com>
  		paddr = dma_map_single(ab->dev, skb->data,
  				       skb->len + skb_tailroom(skb),
  				       DMA_FROM_DEVICE);
+
 @@ -498,6 +537,13 @@ static int ath11k_dp_rxdma_buf_ring_free(struct ath11k *ar,
  	idr_destroy(&rx_ring->bufs_idr);
  	spin_unlock_bh(&rx_ring->idr_lock);

@@ -275,10 +275,9 @@ index f9324fc..1338948 100644
  u64 ieee80211_reset_erp_info(struct ieee80211_sub_if_data *sdata)
  {
  	sdata->vif.bss_conf.use_cts_prot = false;
-@@ -886,12 +897,6 @@ struct ieee80211_hw *ieee80211_alloc_hw_nm(size_t priv_data_len,
- 			   NL80211_FEATURE_USERSPACE_MPM |
- 			   NL80211_FEATURE_FULL_AP_CLIENT_STATE;
+@@ -895,10 +895,4 @@
  	wiphy_ext_feature_set(wiphy, NL80211_EXT_FEATURE_FILS_STA);
+ 	wiphy_ext_feature_set(wiphy, NL80211_EXT_FEATURE_EPCS_STA_RESP);
 -	wiphy_ext_feature_set(wiphy,
 -			      NL80211_EXT_FEATURE_CONTROL_PORT_OVER_NL80211);
 -	wiphy_ext_feature_set(wiphy,
@@ -287,7 +286,7 @@ index f9324fc..1338948 100644
 -			      NL80211_EXT_FEATURE_CONTROL_PORT_OVER_NL80211_TX_STATUS);
  	wiphy_ext_feature_set(wiphy,
  			      NL80211_EXT_FEATURE_SCAN_FREQ_KHZ);
- 	wiphy_ext_feature_set(wiphy,
+
 @@ -1207,6 +1212,18 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
  			return -EINVAL;
  	}

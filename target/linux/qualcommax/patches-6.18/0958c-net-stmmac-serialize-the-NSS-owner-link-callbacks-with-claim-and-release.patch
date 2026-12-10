@@ -106,7 +106,7 @@ Signed-off-by: Vadim Deiss <letechnarb@gmail.com>
  	bool has_vlan, set_ic;
  	int entry, first_tx;
  	dma_addr_t des;
- 	u32 sdu_len;
+ 	u32 tx_coal, sdu_len;
  
 -	if (unlikely(READ_ONCE(priv->dp_owner)))
 -		return priv->dp_owner->xmit(skb, priv->dp_ctx);

@@ -23,8 +23,8 @@
  function wiphy_get_entry(phy, path) {
 --- a/files-ucode/usr/share/ucode/wifi/hostapd.uc
 +++ b/files-ucode/usr/share/ucode/wifi/hostapd.uc
-@@ -481,6 +481,16 @@
- 	return !!(data[flag / 8] & (1 << (flag % 8)));
+@@ -477,6 +477,16 @@
+ 	append_vars(config, [ 'tx_queue_data2_burst', 'stationary_ap' ]);
  }
  
 +function detect_band(phy) {
@@ -40,7 +40,7 @@
  function device_capabilities(config) {
  	let phy = config.phy;
  
-@@ -509,6 +519,12 @@
+@@ -505,6 +515,12 @@
  	if (!config)
  		die(`${config.path} is an unknown phy`);
  
