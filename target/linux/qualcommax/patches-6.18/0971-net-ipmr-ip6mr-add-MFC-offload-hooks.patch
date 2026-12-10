@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] net-ipmr-ip6mr-add-MFC-offload-hooks
+
 qualcommax: ipq8074: add the ipmr/ip6mr MFC offload hooks for ECM
 
 ECM accelerates routed multicast from the kernel's multicast forwarding
@@ -10,6 +15,7 @@ only the ipmr/ip6mr part; ECM reads the bridge ports from the bridge's
 own multicast database.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
 --- a/include/linux/mroute.h
 +++ b/include/linux/mroute.h
 @@ -92,4 +92,44 @@ struct rtmsg;

@@ -83,4 +83,3 @@ platform_do_upgrade_rtl9607c_oneslot() {
 	fi
 	nand_do_upgrade_failed
 }
-

@@ -1,3 +1,9 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] force-nss-edma-when-offload
+
+---
 --- a/src/run-openwrt.sh
 --- b/src/run-openwrt.sh
 @@ -66,6 +66,23 @@

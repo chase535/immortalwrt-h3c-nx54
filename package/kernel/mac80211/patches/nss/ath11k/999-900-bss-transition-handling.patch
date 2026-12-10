@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] 900-bss-transition-handling
+
 bss-transition-handling
 
 Moving the peer lists per-radio also moved the radio lookup for the HTT peer
@@ -23,7 +28,7 @@ otherwise unset when no radio holds the peer.
 Link: https://github.com/qosmio/openwrt-ipq/pull/111
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
 index efe9ea2..974ddcd 100644
 --- a/drivers/net/wireless/ath/ath11k/core.c

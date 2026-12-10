@@ -1,3 +1,9 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] nl80211-platform-path
+
+---
 --- a/iwinfo_nl80211.c
 +++ b/iwinfo_nl80211.c
 @@ -331,6 +331,13 @@

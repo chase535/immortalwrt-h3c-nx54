@@ -41,13 +41,13 @@ const SlideAnimations = {
 			console.warn('SlideAnimations.slideDown: No element provided');
 			return;
 		}
-		
+
 		// Stop any existing animation on this element
 		this.stop(element);
-		
+
 		// Convert duration string to milliseconds
 		const animDuration = this.getDuration(duration);
-		
+
 		// Store original styles
 		const originalStyles = {
 			display: element.style.display,
@@ -55,31 +55,31 @@ const SlideAnimations = {
 			height: element.style.height,
 			transition: element.style.transition
 		};
-		
+
 		// Set initial state for animation
 		element.style.display = 'block';
 		element.style.overflow = 'hidden';
 		element.style.height = '0px';
 		element.style.transition = `height ${animDuration}ms ease-out`;
-		
+
 		// Force reflow to ensure initial state is applied
 		element.offsetHeight;
-		
+
 		// Get the target height
 		const targetHeight = element.scrollHeight;
-		
+
 		// Animate to full height
 		element.style.height = targetHeight + 'px';
-		
+
 		// Set up cleanup function
 		const cleanup = () => {
 			element.style.height = originalStyles.height || '';
 			element.style.overflow = originalStyles.overflow || '';
 			element.style.transition = originalStyles.transition || '';
-			
+
 			// Remove from running animations map
 			this.runningAnimations.delete(element);
-			
+
 			if (callback && typeof callback === 'function') {
 				try {
 					callback.call(element);
@@ -88,7 +88,7 @@ const SlideAnimations = {
 				}
 			}
 		};
-		
+
 		// Store cleanup function for potential cancellation
 		const timeoutId = setTimeout(cleanup, animDuration);
 		this.runningAnimations.set(element, { timeoutId, cleanup });
@@ -105,13 +105,13 @@ const SlideAnimations = {
 			console.warn('SlideAnimations.slideUp: No element provided');
 			return;
 		}
-		
+
 		// Stop any existing animation on this element
 		this.stop(element);
-		
+
 		// Convert duration string to milliseconds
 		const animDuration = this.getDuration(duration);
-		
+
 		// Store original styles
 		const originalStyles = {
 			display: element.style.display,
@@ -119,31 +119,31 @@ const SlideAnimations = {
 			height: element.style.height,
 			transition: element.style.transition
 		};
-		
+
 		// Get current height before hiding
 		const currentHeight = element.scrollHeight;
-		
+
 		// Set initial state for animation
 		element.style.overflow = 'hidden';
 		element.style.height = currentHeight + 'px';
 		element.style.transition = `height ${animDuration}ms ease-out`;
-		
+
 		// Force reflow to ensure initial state is applied
 		element.offsetHeight;
-		
+
 		// Animate to zero height
 		element.style.height = '0px';
-		
+
 		// Set up cleanup function
 		const cleanup = () => {
 			element.style.display = 'none';
 			element.style.height = originalStyles.height || '';
 			element.style.overflow = originalStyles.overflow || '';
 			element.style.transition = originalStyles.transition || '';
-			
+
 			// Remove from running animations map
 			this.runningAnimations.delete(element);
-			
+
 			if (callback && typeof callback === 'function') {
 				try {
 					callback.call(element);
@@ -152,7 +152,7 @@ const SlideAnimations = {
 				}
 			}
 		};
-		
+
 		// Store cleanup function for potential cancellation
 		const timeoutId = setTimeout(cleanup, animDuration);
 		this.runningAnimations.set(element, { timeoutId, cleanup });
@@ -164,19 +164,19 @@ const SlideAnimations = {
 	 */
 	stop: function(element) {
 		if (!element) return;
-		
+
 		const animationData = this.runningAnimations.get(element);
 		if (animationData) {
 			// Clear the timeout
 			clearTimeout(animationData.timeoutId);
-			
+
 			// Run cleanup immediately
 			animationData.cleanup();
 		}
-		
+
 		// Clear transition to immediately stop any CSS animation
 		element.style.transition = '';
-		
+
 		// Force reflow to apply changes immediately
 		element.offsetHeight;
 	},
@@ -287,7 +287,7 @@ return baseclass.extend({
 			ul.classList.remove('active');
 			ul.previousElementSibling.classList.remove('active');
 			SlideAnimations.slideUp(ul, 'fast');
-			
+
 			// Check if we're clicking on an already open menu (should collapse it)
 			if (!shouldCollapse && ul === slideMenu) {
 				shouldCollapse = true;
@@ -311,7 +311,7 @@ return baseclass.extend({
 			}
 			target.blur(); // Remove focus from the clicked element
 		}
-		
+
 		// Prevent default link behavior and event bubbling
 		ev.preventDefault();
 		ev.stopPropagation();
@@ -353,18 +353,18 @@ return baseclass.extend({
 		for (var i = 0; i < children.length; i++) {
 			var child = children[i];
 			var isActive = (
-				(L.env.dispatchpath[currentLevel] === child.name) && 
+				(L.env.dispatchpath[currentLevel] === child.name) &&
 				(L.env.dispatchpath[currentLevel - 1] === tree.name)
 			);
-			
+
 			// Recursively render submenu
 			var submenu = this.renderMainMenu(child, url + '/' + child.name, currentLevel);
 			var hasChildren = submenu.children.length > 0;
-			
+
 			// Determine CSS classes based on state
 			var slideClass = hasChildren ? 'slide' : null;
 			var menuClass = hasChildren ? 'menu' : 'food';
-			
+
 			if (isActive) {
 				menuContainer.classList.add('active');
 				slideClass += " active";
@@ -381,7 +381,7 @@ return baseclass.extend({
 				}, currentLevel === 1 ? [this.renderMenuIcon(child.name), _(child.title)] : [_(child.title)]),
 				submenu
 			]);
-			
+
 			menuContainer.appendChild(menuItem);
 		}
 
@@ -393,7 +393,7 @@ return baseclass.extend({
 				mainMenuElement.style.display = '';
 			}
 		}
-		
+
 		return menuContainer;
 	},
 
@@ -448,7 +448,7 @@ return baseclass.extend({
 			var tabItem = E('li', { 'class': className }, [
 				E('a', { 'href': L.url(url, child.name) }, [_(child.title)])
 			]);
-			
+
 			tabContainer.appendChild(tabItem);
 
 			// Store reference to active node for recursive rendering

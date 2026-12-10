@@ -1,3 +1,9 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] 907-ath11k-Enable-NSS-for-ipq5018-qcn6122
+
+---
 --- a/drivers/net/wireless/ath/ath11k/core.c
 +++ b/drivers/net/wireless/ath/ath11k/core.c
 @@ -45,6 +45,7 @@ module_param_named(ftm_mode, ath11k_ftm_mode, bool, 0444);

@@ -8,7 +8,7 @@ function index()
 	page = entry({"admin", "network", "turboacc"}, cbi("turboacc"), _("Turbo ACC Center"), 101)
 	page.i18n = "turboacc"
 	page.dependent = true
-	
+
 	entry({"admin", "network", "turboacc", "status"}, call("action_status"))
 end
 

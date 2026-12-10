@@ -147,8 +147,6 @@ wifi_load_now() {
   if [ -w /sys/module/ath11k/parameters/frame_mode ]; then
     echo 2 > /sys/module/ath11k/parameters/frame_mode 2>/dev/null || true
   fi
-  # nss.general.mem_profile, before the radios probe (they read it then).
-  nss_ath11k_mem_profile
   # Pools before the radios bind: each offloaded radio pins ~4096 payloads in
   # its RXDMA ring out of the shared N2H pool (E177). Only on the armed path -
   # this function also runs after a failed takeover, where there is no core to
@@ -249,6 +247,10 @@ wifi_sync_netifd() {
   [ "$WIFI_LOADED_HERE" = 1 ] || return 0
   poll_until 20 wifi_settled && wifi_radios_up && return 0
   if wifi_netifd_stale; then
+    # A path migration can make uci differ from the config netifd read.
+    # If the radios still come up on the old config, keep them: reloading
+    # netifd after they are up tears every VAP down and back up.
+    poll_until 10 wifi_radios_up && return 0
     echo "wireless config changed while the radios loaded - reloading netifd"
     ubus call network reload 2>/dev/null || true
     return 0

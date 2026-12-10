@@ -1,6 +1,6 @@
 From: Stanislaw Pal <kuncy7@gmail.com>
 Date: Sun, 4 Oct 2026 20:00:00 +0200
-Subject: [PATCH] net: dsa: qca8k, rtl8365mb: 8021q taggers: a VID belongs to
+Subject: [PATCH] net: dsa: qca8k: 8021q tagger: a VID belongs to
  a VLAN-aware bridge only
 
 The qca-8021q and rtl8365mb-8021q taggers deliver a frame that carries a
@@ -57,7 +57,7 @@ Signed-off-by: Stanislaw Pal <kuncy7@gmail.com>
 ---
 --- a/drivers/net/dsa/qca/qca8k-8xxx.c
 +++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -2060,6 +2060,10 @@ static int qca8k_change_tag_protocol(str
+@@ -2090,6 +2090,10 @@ static int qca8k_change_tag_protocol(str
  		}
  	}
  
@@ -397,7 +397,7 @@ Signed-off-by: Stanislaw Pal <kuncy7@gmail.com>
  #include <linux/leds.h>
  #include <linux/dsa/tag_qca.h>
  
-@@ -559,6 +560,15 @@ struct qca8k_priv {
+@@ -560,6 +561,15 @@ struct qca8k_priv {
  	 */
  	u16 tag_8021q_pvid[QCA8K_NUM_PORTS];
  	u16 bridge_pvid[QCA8K_NUM_PORTS];

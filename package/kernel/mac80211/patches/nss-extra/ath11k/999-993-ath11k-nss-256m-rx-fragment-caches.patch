@@ -74,7 +74,7 @@ Signed-off-by: Georg Seema <georgseema@gmail.com>
 +				   rx_ring->refill_buf_ring.ring_id);
 +		}
 +	} else {
-+		skb = dev_alloc_skb(len);
++		skb = alloc_skb(len, GFP_ATOMIC);
 +		if (!skb)
 +			return NULL;
 +	}

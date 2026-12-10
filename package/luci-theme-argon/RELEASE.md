@@ -345,7 +345,7 @@ Download the theme, configuration plugin, and required language packages in the 
 - Fixed the issue where some colors were out of control in dark mode.
 - Fixed the problem where the local startup script textarea could not be scrolled in the startup item.
 - Fixed the problem where the Passwall node list button was misaligned.
-- Fixed the text overflow problem in dynlist 
+- Fixed the text overflow problem in dynlist
 - Support wallpaper from Unsplashargon
 - Fix menu style mis-match on macOS+Chrome
 - Fixed the issue of the login page icon becoming larger

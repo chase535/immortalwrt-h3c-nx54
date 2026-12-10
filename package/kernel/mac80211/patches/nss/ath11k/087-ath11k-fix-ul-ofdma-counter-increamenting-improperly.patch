@@ -1,10 +1,15 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] ath11k-fix-ul-ofdma-counter-increamenting-improperly
+
  drivers/net/wireless/ath/ath11k/dp_rx.c  | 3 ++-
  drivers/net/wireless/ath/ath11k/hal_rx.c | 3 +++
  drivers/net/wireless/ath/ath11k/hal_rx.h | 2 ++
  3 files changed, 7 insertions(+), 1 deletion(-)
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
 index 7bb2cc0..aae954f 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c

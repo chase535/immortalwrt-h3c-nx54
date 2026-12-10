@@ -1,7 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] qca-nss-ecm-support-CORE
+
 qca-nss-ecm-support-CORE
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
 @@ -936,6 +936,7 @@ static int tun_net_init(struct net_devic

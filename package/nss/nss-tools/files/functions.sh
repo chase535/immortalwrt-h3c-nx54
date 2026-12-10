@@ -73,55 +73,6 @@ nss_fw_select() {
 	return 0
 }
 
-# Hand nss.general.mem_profile to qca-nss-drv (feed patch 0153): 256m is its
-# low profile, 512m and 1g its medium one, auto (or unset) leaves the choice to
-# the driver - low below 384 MB of RAM, the build's profile otherwise. The
-# driver takes the parameter when it boots the core, so call this after the
-# module is loaded and before the first port is armed. Never fails.
-nss_drv_mem_profile() {
-	local want n knob=/sys/module/qca_nss_drv/parameters/mem_profile
-
-	want="$(uci -q get nss.general.mem_profile)" || want=''
-	case "$want" in
-	256m|256M) n=3 ;;
-	512m|512M|1g|1G) n=2 ;;
-	*) n=0 ;;
-	esac
-	if [ -w "$knob" ]; then
-		echo "$n" > "$knob" 2>/dev/null || true
-	elif [ "$n" != 0 ]; then
-		logger -p user.warn -t nss "nss.general.mem_profile=$want: this qca-nss-drv has no mem_profile parameter - ignored"
-	fi
-	return 0
-}
-
-# Hand nss.general.mem_profile to ath11k: auto (or unset) leaves the choice to
-# the driver, which goes by the RAM size; 1g, 512m and 256m force a row of its
-# table. Call between 'modprobe ath11k' and the bus modules - the profile is
-# read when a radio probes, and kmodloader's modprobe passes no parameters.
-# Never fails: it also runs where the radios have to come up regardless.
-nss_ath11k_mem_profile() {
-	local want n knob=/sys/module/ath11k/parameters/mem_profile
-
-	want="$(uci -q get nss.general.mem_profile)" || want=''
-	case "$want" in
-	''|auto) n=0 ;;
-	1g|1G) n=1 ;;
-	512m|512M) n=2 ;;
-	256m|256M) n=3 ;;
-	*)
-		logger -p user.warn -t nss "nss.general.mem_profile is '$want', expected auto, 1g, 512m or 256m - left to the driver"
-		n=0
-		;;
-	esac
-	if [ -w "$knob" ]; then
-		echo "$n" > "$knob" 2>/dev/null || true
-	elif [ "$n" != 0 ]; then
-		logger -p user.warn -t nss "nss.general.mem_profile=$want: this ath11k has no mem_profile parameter - ignored"
-	fi
-	return 0
-}
-
 # 802.11s mesh state. Sets NSS_MESH_CFG=1 when any wireless vif is
 # configured in mesh mode, and NSS_MESH_CAPABLE=1 when the firmware line
 # supports mesh interfaces (11.4 only - every newer firmware rejects the

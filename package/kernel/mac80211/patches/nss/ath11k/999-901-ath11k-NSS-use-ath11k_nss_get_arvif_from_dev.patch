@@ -1,9 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] 901-ath11k-NSS-use-ath11k nss get arvif from dev
+
 ath11k-NSS-use-ath11k_nss_get_arvif_from_dev
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
 [julius: carries the ath11k_nss_get_arvif_from_dev definition (originally introduced by the mesh offload patch); the non-mesh ext-vdev path this patch converts needs it, so it belongs on the non-mesh side of the mesh split.]
-
+---
 diff --git a/drivers/net/wireless/ath/ath11k/nss.c b/drivers/net/wireless/ath/ath11k/nss.c
 index 33dcf3f..af44e87 100644
 --- a/drivers/net/wireless/ath/ath11k/nss.c

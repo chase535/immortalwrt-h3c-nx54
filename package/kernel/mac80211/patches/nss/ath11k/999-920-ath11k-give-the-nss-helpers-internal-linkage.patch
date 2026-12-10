@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] 920-ath11k-give-the-nss-helpers-internal-linkage
+
 ath11k: give the NSS helpers internal linkage
 
 Eleven functions added by the NSS patches in this series - the wifili
@@ -14,7 +19,7 @@ The patch was previously called "add kernel 6_12", which described
 nothing it does: none of its hunks is kernel-version dependent.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
 index 14c300d..9e05860 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c

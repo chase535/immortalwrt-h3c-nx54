@@ -1,3 +1,9 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] skip-probing-all-nand-mtdblock
+
+---
 --- a/block.c	2026-11-21 08:07:50.279692103 +0800
 +++ b/block.c	2026-11-21 08:07:50.309742334 +0800
 @@ -635,31 +635,12 @@

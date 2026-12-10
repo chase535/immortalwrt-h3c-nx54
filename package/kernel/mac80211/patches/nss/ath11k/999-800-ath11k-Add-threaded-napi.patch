@@ -1,3 +1,8 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] 800-ath11k-Add-threaded-napi
+
 ath11k: run the NAPI contexts in threads
 
 dev_set_threaded() on the ath11k NAPI netdevs, plus a name for each so
@@ -16,7 +21,7 @@ was last scheduled on core 2, with the rest spread over cores 1 to 3.
 None of it landed on cpu0.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
 index 1dd3914..2738f66 100644
 --- a/drivers/net/wireless/ath/ath11k/ahb.c

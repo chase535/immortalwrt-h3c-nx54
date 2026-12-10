@@ -48,4 +48,3 @@ define Device/eltex_rg-5520
   IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | sysupgrade-tar rootfs=$$$$@ | append-metadata
 endef
 TARGET_DEVICES += eltex_rg-5520
-

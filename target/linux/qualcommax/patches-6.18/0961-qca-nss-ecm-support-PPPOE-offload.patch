@@ -1,7 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] qca-nss-ecm-support-PPPOE-offload
+
 qca-nss-ecm-support-PPPOE-offload
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 --- a/drivers/net/ppp/ppp_generic.c
 +++ b/drivers/net/ppp/ppp_generic.c
 @@ -50,6 +50,7 @@

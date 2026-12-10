@@ -1,7 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] qca-nss-ecm-support-netfilter-DSCPREMARK
+
 qca-nss-ecm-support-netfilter-DSCPREMARK
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 --- a/include/net/netfilter/nf_conntrack_extend.h
 +++ b/include/net/netfilter/nf_conntrack_extend.h
 @@ -31,6 +31,10 @@ enum nf_ct_ext_id {

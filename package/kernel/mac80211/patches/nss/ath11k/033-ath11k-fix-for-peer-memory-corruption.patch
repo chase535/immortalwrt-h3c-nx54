@@ -1,7 +1,12 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: chase535 <liufangjun01@gmail.com>
+Date: Thu, 10 Dec 2026 00:00:00 +0800
+Subject: [PATCH] ath11k-fix-for-peer-memory-corruption
+
 ath11k-fix-for-peer-memory-corruption
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
+---
 diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
 index 37c35bf..52fca97 100644
 --- a/drivers/net/wireless/ath/ath11k/mac.c
